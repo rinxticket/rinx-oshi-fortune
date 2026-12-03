@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17121d"><title>RINX 推し占い</title>
+<style>
+:root{--bg:#120f17;--panel:#211b29;--panel2:#2b2334;--text:#fff8ff;--muted:#b9aebe;--pink:#f2a8d3;--gold:#f4d28b;--line:#493b50}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#4b2947 0,transparent 48%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;min-height:100vh}
+header{max-width:760px;margin:auto;padding:24px 20px 10px;display:flex;align-items:center;justify-content:space-between} .brand{letter-spacing:.18em;font-size:12px;color:var(--pink);font-weight:800}.admin-open{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:8px 13px;font-size:12px}
+main{max-width:620px;margin:0 auto;padding:24px 20px 70px}.hero{text-align:center;margin:18px 0 28px}.eyebrow{font-size:11px;letter-spacing:.28em;color:var(--gold)}h1{font-size:clamp(30px,8vw,44px);letter-spacing:.08em;margin:10px 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.8}
+.panel{background:linear-gradient(145deg,rgba(43,35,52,.96),rgba(29,24,36,.96));border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 18px 50px #0004}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 9px}select,input,textarea{width:100%;background:#17121d;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--text);font-size:15px;outline:none}select:focus,input:focus,textarea:focus{border-color:var(--pink)}.field{margin-bottom:17px}
+button.primary{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#e99bc9,#f2c4d8);color:#261522;font-weight:900;font-size:16px;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 24px #e99bc933}button:disabled{opacity:.5;cursor:wait}
+.result{display:none;text-align:center;overflow:hidden}.result.show{display:block;animation:rise .5s ease}.result .member{font-size:13px;color:var(--muted)}.rank{font-size:clamp(66px,18vw,100px);font-weight:900;line-height:1.1;color:var(--gold);text-shadow:0 0 28px #f4d28b44;margin:14px 0}.rank small{font-size:22px}.result h2{font-size:20px;margin:6px}.fortune{color:var(--pink);font-weight:700;margin:14px 0 22px}.luckgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:left}.luck{background:#17121d;border:1px solid var(--line);padding:12px;border-radius:13px;min-width:0}.luck b{display:block;color:var(--gold);font-size:10px;letter-spacing:.1em;margin-bottom:7px}.luck span{font-size:12px;line-height:1.5}.share{margin-top:16px;background:transparent;border:1px solid var(--pink);color:var(--pink);border-radius:12px;padding:12px 18px;width:100%;font-weight:700}
+footer{text-align:center;color:#786d7e;font-size:11px;letter-spacing:.1em;margin-top:34px}
+#admin{display:none}#admin.show{display:block}#mainapp.hide{display:none}.admin-head{display:flex;justify-content:space-between;align-items:center}.smallbtn{background:#17121d;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-size:12px}.admin-list{display:grid;gap:10px}.admin-row{display:grid;grid-template-columns:1fr 110px 70px;gap:8px;align-items:center;background:#17121d;border:1px solid var(--line);border-radius:12px;padding:10px}.admin-row input{padding:9px;font-size:13px}.admin-row button{padding:9px 5px}.hint{font-size:11px;color:var(--muted);line-height:1.7}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.admin-actions button{flex:1}.notice{font-size:12px;color:var(--gold);line-height:1.7}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes pulse{50%{transform:scale(1.06);filter:brightness(1.4)}}.drawing .rank{animation:pulse .45s infinite}
+@media(max-width:460px){.panel{padding:17px}.luckgrid{grid-template-columns:1fr}.admin-row{grid-template-columns:1fr 85px 60px}}
+</style></head>
+<body>
+<header><div class="brand">RINX OFFICIAL CONTENTS</div><button class="admin-open" id="adminOpen">管理画面</button></header>
+<main id="mainapp">
+<section class="hero"><div class="eyebrow">TODAY'S OSHI FORTUNE</div><h1>推し占い</h1><div class="sub">今日のあなたの推しは何位？<br>推しを選んで、運命の結果をチェック！</div></section>
+<section class="panel">
+<div class="field"><label for="group">GROUP</label><select id="group"><option value="">グループを選択</option></select></div>
+<div class="field"><label for="member">MEMBER</label><select id="member" disabled><option value="">先にグループを選択</option></select></div>
+<button class="primary" id="draw" disabled>今日の運勢を占う ✦</button>
+</section>
+<section class="panel result" id="result" aria-live="polite">
+<div class="eyebrow">YOUR OSHI RANKING</div><div class="member" id="resultMember"></div><div class="rank"><span id="rank">--</span><small>位</small></div><h2 id="resultTitle">今日の推し運</h2><div class="fortune" id="fortune"></div>
+<div class="luckgrid"><div class="luck"><b>LUCKY ACTION</b><span id="action"></span></div><div class="luck"><b>LUCKY ITEM</b><span id="item"></span></div><div class="luck"><b>LUCKY POSE</b><span id="pose"></span></div></div>
+<button class="share" id="share">結果をXでシェア</button>
+</section>
+<footer>RINX © TODAY'S OSHI FORTUNE</footer>
+</main>
+<main id="admin">
+<section class="hero"><div class="eyebrow">RINX ADMIN</div><h1>メンバー管理</h1><div class="sub">グループ・メンバー情報を編集できます</div></section>
+<section class="panel"><div class="admin-head"><b>GitHub連携</b><button class="smallbtn" id="back">占いに戻る</button></div><p class="hint">全ユーザーに変更を反映するには、GitHubのFine-grained personal access tokenが必要です。トークンはこのブラウザ内だけに保存され、サイトのコードには書き込みません。</p>
+<div class="field"><label>GitHubアクセストークン</label><input id="token" type="password" placeholder="github_pat_..."></div><div class="admin-actions"><button class="smallbtn" id="saveToken">この端末に保存</button><button class="smallbtn" id="publish">変更を公開</button></div><div class="notice" id="adminStatus">トークンは rinxticket/rinx-oshi-fortune の Contents 読み書き権限だけを付与してください。</div></section>
+<section class="panel"><div class="admin-head"><b>グループ</b><button class="smallbtn" id="addGroup">＋ グループ追加</button></div><div id="groupsAdmin" class="admin-list"></div></section>
+<section class="panel"><div class="admin-head"><b>選択中グループのメンバー</b><select id="adminGroup" style="width:auto;max-width:55%"></select></div><div class="admin-actions"><button class="smallbtn" id="addMember">＋ メンバー追加</button></div><div id="membersAdmin" class="admin-list"></div></section>
+<section class="panel"><b>管理について</b><p class="hint">公開を押すと、編集内容をGitHub上の data.json に保存します。保存後、サイト全体に反映されます。GitHub Pagesの反映には数分かかる場合があります。</p></section>
+</main>
+<script>
+const REPO='rinxticket/rinx-oshi-fortune', FILE='data.json';
+const initial={groups:[
+{name:'Sinfonion',members:[{name:'めい',color:'青'},{name:'くろあ',color:'オレンジ'},{name:'にあ',color:'ピンク'},{name:'はく',color:'赤'},{name:'るいと',color:'紫'}]},
+{name:'DOPA!LOVE',members:['えつや','さつき','しづき','ゆか','れお','のあ','なぎ'].map(name=>({name,color:''}))},
+{name:'きゅんぱれっと',members:['きら','るい','じん','りお'].map(name=>({name,color:''}))},
+{name:'NEO ON LIGHT',members:['ると','あおい'].map(name=>({name,color:''}))},
+{name:'Peaky Donkey',members:['かなめ','あらん','りく','まる','しょう','よる','もも'].map(name=>({name,color:''}))},
+{name:'L♡VE SYNDROME',members:['たか','はるか','かえで','かいと','あつき','える','まひと'].map(name=>({name,color:''}))},
+{name:'Re:VØLT',members:['せな','あさひ','みお','りる','うだ','はる'].map(name=>({name,color:''}))},
+{name:'夜咲蘭',members:[{name:'そう',color:'黒'},{name:'りん',color:'赤'},{name:'れむ',color:'紫'},{name:'せり',color:'青'},{name:'らい',color:'オレンジ'},{name:'はるま',color:'緑'}]}
+]};
+let data=initial, selected=null, fileSha=null;
+const $=id=>document.getElementById(id);
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function shuffle(arr,seed){let a=[...arr],x=seed||1;for(let i=a.length-1;i>0;i--){x^=x<<13;x^=x>>>17;x^=x<<5;let j=(x>>>0)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function roster(){return data.groups.flatMap((g,gi)=>g.members.map((m,mi)=>({id:gi+'-'+mi,group:g.name,name:m.name,color:m.color||''})))}
+function fillGroups(){ $('group').innerHTML='<option value="">グループを選択</option>'+data.groups.map((g,i)=>'<option value="'+i+'">'+esc(g.name)+'</option>').join('');$('member').innerHTML='<option value="">先にグループを選択</option>';$('member').disabled=true;$('draw').disabled=true}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('group').onchange=()=>{let g=data.groups[+$('group').value];$('member').innerHTML='<option value="">メンバーを選択</option>'+(g?g.members.map((m,i)=>'<option value="'+i+'">'+esc(m.name)+(m.color?'（'+esc(m.color)+'）':'')+'</option>').join(''):'');$('member').disabled=!g;$('draw').disabled=true;$('result').classList.remove('show')};
+$('member').onchange=()=>{$('draw').disabled=$('member').value===''};
+const actions=['推しの動画を見返す','次のライブの予定を確認する','感謝の気持ちを言葉にする','お気に入りの写真を保存する','今日の目標をひとつ決める','推しの名前を心の中で呼ぶ'];
+const items=['いつものペンライト','お気に入りのアクセサリー','ピンク色の小物','スマホの待ち受け','あたたかい飲み物','小さなお守り'];
+const poses=['ハートポーズ','ピースサイン','両手で小さなハート','指ハート','ほっぺハート','推しに届ける手振り'];
+$('draw').onclick=()=>{let g=+$('group').value,m=+$('member').value;selected=data.groups[g].members[m];let id=g+'-'+m,all=roster(),sorted=shuffle(all,hash(today()+'|RINX-OSHI-2026'));let rank=sorted.findIndex(x=>x.id===id)+1;if(!rank)return;let seed=hash(today()+'|'+id);$('resultMember').textContent=data.groups[g].name+' ／ '+selected.name;$('rank').textContent='…';$('resultTitle').textContent='今日の推し運';$('fortune').textContent='運命の順位を確認中…';$('action').textContent='';$('item').textContent='';$('pose').textContent='';$('result').classList.add('show','drawing');$('draw').disabled=true;setTimeout(()=>{$('rank').textContent=rank;$('resultTitle').textContent=rank<=3?'最高の推し運！':rank<=Math.ceil(all.length/3)?'推しとの縁が強い日': '推し活を楽しむ吉日';$('fortune').textContent=rank===1?'今日は推しがあなたの主役！':rank<=3?'推しとのうれしい偶然に期待♡':'焦らず自分のペースで推し活を楽しんで♡';$('action').textContent=actions[seed%actions.length];$('item').textContent=items[(seed>>>4)%items.length];$('pose').textContent=poses[(seed>>>8)%poses.length];$('result').classList.remove('drawing');$('draw').disabled=false;$('result').scrollIntoView({behavior:'smooth',block:'center'});},1500)};
+$('share').onclick=()=>{let txt='今日の推し占いは【'+$('resultMember').textContent+'】\n結果は '+$('rank').textContent+'位 ✦\n#RINX推し占い';let url='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt);window.open(url,'_blank','noopener')};
+$('adminOpen').onclick=()=>{ $('mainapp').classList.add('hide');$('admin').classList.add('show');renderAdmin();$('token').value=localStorage.getItem('rinx_gh_token')||''};
+$('back').onclick=()=>{$('admin').classList.remove('show');$('mainapp').classList.remove('hide');fillGroups()};
+$('saveToken').onclick=()=>{localStorage.setItem('rinx_gh_token',$('token').value.trim());status('この端末に保存したよ。')};
+function status(s){$('adminStatus').textContent=s}
+function renderAdmin(){ $('groupsAdmin').innerHTML=data.groups.map((g,i)=>'<div class="admin-row"><input data-gname="'+i+'" value="'+esc(g.name)+'"><button class="smallbtn" data-gsave="'+i+'">名前保存</button><button class="smallbtn" data-gdel="'+i+'">削除</button></div>').join('');$('adminGroup').innerHTML=data.groups.map((g,i)=>'<option value="'+i+'">'+esc(g.name)+'</option>').join('');renderMembers()}
+function renderMembers(){let i=+$('adminGroup').value,g=data.groups[i];$('membersAdmin').innerHTML=g?g.members.map((m,j)=>'<div class="admin-row"><input data-mname="'+j+'" value="'+esc(m.name)+'" aria-label="名前"><input data-mcolor="'+j+'" value="'+esc(m.color||'')+'" placeholder="担当色"><button class="smallbtn" data-mdel="'+j+'">削除</button></div>').join(''):'<p class="hint">グループを追加してね</p>'}
+$('adminGroup').onchange=renderMembers;
+$('groupsAdmin').onclick=e=>{let t=e.target;if(t.dataset.gsave!==undefined){let i=+t.dataset.gsave;data.groups[i].name=$('groupsAdmin').querySelector('[data-gname="'+i+'"]').value.trim();renderAdmin()}if(t.dataset.gdel!==undefined){if(confirm('このグループとメンバーを削除する？')){data.groups.splice(+t.dataset.gdel,1);renderAdmin()}}};
+$('membersAdmin').onclick=e=>{if(e.target.dataset.mdel!==undefined){data.groups[+$('adminGroup').value].members.splice(+e.target.dataset.mdel,1);renderMembers()}};
+$('membersAdmin').onchange=e=>{let g=data.groups[+$('adminGroup').value];if(e.target.dataset.mname!==undefined)g.members[+e.target.dataset.mname].name=e.target.value.trim();if(e.target.dataset.mcolor!==undefined)g.members[+e.target.dataset.mcolor].color=e.target.value.trim()};
+$('addGroup').onclick=()=>{let n=prompt('グループ名');if(n&&n.trim()){data.groups.push({name:n.trim(),members:[]});renderAdmin()}};
+$('addMember').onclick=()=>{let n=prompt('メンバー名');if(n&&n.trim()){data.groups[+$('adminGroup').value].members.push({name:n.trim(),color:''});renderMembers()}};
+$('publish').onclick=async()=>{let token=$('token').value.trim();if(!token){status('先にGitHubトークンを入力してね。');return}if(!confirm('編集内容をGitHubに公開する？'))return;status('GitHubに保存中…');try{let headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};let get=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE,{headers});let sha=null;if(get.ok){let j=await get.json();sha=j.sha}else if(get.status!==404)throw new Error('GitHubの読み込みに失敗: '+get.status);let body={message:'Update RINX fortune roster',content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2)))),branch:'main'};if(sha)body.sha=sha;let put=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!put.ok){let j=await put.json();throw new Error(j.message||'保存に失敗: '+put.status)}localStorage.setItem('rinx_gh_token',token);status('保存できたよ！公開サイトへの反映を待ってね。')}catch(e){status('エラー：'+e.message)}};
+async function load(){try{let r=await fetch('./data.json?'+Date.now());if(r.ok)data=await r.json()}catch(e){}fillGroups()}
+load();
+</script></body></html>
