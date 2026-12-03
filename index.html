@@ -16,6 +16,24 @@ footer{text-align:center;color:#786d7e;font-size:11px;letter-spacing:.1em;margin
 #admin{display:none}#admin.show{display:block}#mainapp.hide{display:none}.admin-head{display:flex;justify-content:space-between;align-items:center}.smallbtn{background:#17121d;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-size:12px}.admin-list{display:grid;gap:10px}.admin-row{display:grid;grid-template-columns:minmax(0,1fr) 80px 105px 50px 50px;gap:8px;align-items:center;background:#17121d;border:1px solid var(--line);border-radius:12px;padding:10px}.admin-row input{padding:9px;font-size:13px}.admin-row button{padding:9px 5px}.admin-row.group-row{grid-template-columns:minmax(0,1fr) 80px 60px}.hint{font-size:11px;color:var(--muted);line-height:1.7}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.admin-actions button{flex:1}.notice{font-size:12px;color:var(--gold);line-height:1.7}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes pulse{50%{transform:scale(1.06);filter:brightness(1.4)}}.drawing .rank{animation:pulse .45s infinite}
 @media(max-width:460px){.panel{padding:17px}.luckgrid{grid-template-columns:1fr}.admin-row{grid-template-columns:minmax(0,1fr) 65px 85px 45px 45px;gap:5px}.admin-row.group-row{grid-template-columns:minmax(0,1fr) 65px 50px}.admin-row input,.admin-row select{min-width:0;padding:8px 6px;font-size:12px}.admin-row button{font-size:11px;padding:8px 3px}}
+
+/* Kawaii pastel refresh */
+:root{--bg:#fff5fa;--panel:#ffffff;--panel2:#fff0f7;--text:#514052;--muted:#9b8298;--pink:#ec91c3;--gold:#d9a84f;--line:#f3d6e7}
+body{background:radial-gradient(ellipse at 12% 8%,#ffe0ef 0,transparent 34%),radial-gradient(ellipse at 90% 22%,#e9e2ff 0,transparent 32%),linear-gradient(180deg,#fff8fc,#fff1f8 58%,#f8f4ff);color:var(--text)}
+header{padding-top:20px}.brand{color:#d879ad;letter-spacing:.14em}.admin-open{border-color:#edcfe1;background:#fff9fd;color:#a77b99}
+main{padding-top:22px}.hero{position:relative;margin:22px 0 30px}.hero:before,.hero:after{content:"✦";position:absolute;color:#e9b6d2;font-size:19px;opacity:.85}.hero:before{left:8%;top:16px}.hero:after{right:8%;top:2px;color:#c8b6ef}
+.eyebrow{color:#c58b43;letter-spacing:.22em}h1{color:#805a79;text-shadow:0 3px 0 #fff;font-weight:900;letter-spacing:.1em}.sub{color:#9d8299}
+.panel{background:rgba(255,255,255,.88);border:1px solid #f1d5e5;border-radius:26px;box-shadow:0 12px 34px rgba(190,133,169,.13),inset 0 1px 0 #fff}
+label{color:#a1849b}select,input,textarea{background:#fff9fd;border:1px solid #efd7e6;color:#624d60;border-radius:15px}select:focus,input:focus,textarea:focus{border-color:#e99ac5;box-shadow:0 0 0 3px #fce4f1}
+button.primary{background:linear-gradient(110deg,#f3a9d0,#d9c4f5 58%,#f8c9d9);color:#65465f;border:1px solid #f2c9df;border-radius:17px;box-shadow:0 8px 20px rgba(221,153,193,.25);transition:transform .18s,filter .18s}
+button.primary:not(:disabled):active{transform:scale(.985);filter:saturate(1.08)}
+.result{background:linear-gradient(145deg,#fff,#fff5fb)}.rank{color:#d69b4c;text-shadow:0 3px 0 #fff1d8,0 0 25px #f4d28b66}.result h2{color:#805a79}.fortune{color:#d47eae}
+.luck{background:#fff8fc;border:1px solid #f2dce9;border-radius:16px}.luck b{color:#c58b43}.luck span{color:#715c70}.share{background:#fff7fc;border-color:#e9a4ca;color:#c56b9d;border-radius:15px}
+footer{color:#b59bad}
+.smallbtn{background:#fff8fc;border:1px solid #efd7e6;color:#765d73;border-radius:12px}.admin-row{background:#fff9fd;border-color:#f0dce8;border-radius:14px}.admin-row input{background:#fff;border-color:#efd7e6}.notice{color:#b78342}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:460px){.hero:before{left:2%}.hero:after{right:2%}.panel{border-radius:22px}}
+
 </style></head>
 <body>
 <header><div class="brand">RINX OFFICIAL CONTENTS</div><button class="admin-open" id="adminOpen">管理画面</button></header>
