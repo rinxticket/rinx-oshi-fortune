@@ -26,60 +26,6 @@
       ]
     },
     {
-      "name": "DOPA!LOVE",
-      "members": [
-        {
-          "name": "えつや",
-          "color": ""
-        },
-        {
-          "name": "さつき",
-          "color": ""
-        },
-        {
-          "name": "しづき",
-          "color": ""
-        },
-        {
-          "name": "ゆか",
-          "color": ""
-        },
-        {
-          "name": "れお",
-          "color": ""
-        },
-        {
-          "name": "のあ",
-          "color": ""
-        },
-        {
-          "name": "なぎ",
-          "color": ""
-        }
-      ]
-    },
-    {
-      "name": "きゅんぱれっと",
-      "members": [
-        {
-          "name": "きら",
-          "color": ""
-        },
-        {
-          "name": "るい",
-          "color": ""
-        },
-        {
-          "name": "じん",
-          "color": ""
-        },
-        {
-          "name": "りお",
-          "color": ""
-        }
-      ]
-    },
-    {
       "name": "NEO ON LIGHT",
       "members": [
         {
@@ -126,40 +72,69 @@
       ]
     },
     {
-      "name": "L♡VE SYNDROME",
+      "name": "天狼-Serenade-",
+      "members": []
+    },
+    {
+      "name": "きゅんぱれっと",
       "members": [
         {
-          "name": "たか",
+          "name": "きら",
           "color": ""
         },
         {
-          "name": "はるか",
+          "name": "るい",
           "color": ""
         },
         {
-          "name": "かえで",
+          "name": "じん",
           "color": ""
         },
         {
-          "name": "かいと",
-          "color": ""
-        },
-        {
-          "name": "あつき",
-          "color": ""
-        },
-        {
-          "name": "える",
-          "color": ""
-        },
-        {
-          "name": "まひと",
+          "name": "りお",
           "color": ""
         }
       ]
     },
     {
-      "name": "Re:VØLT",
+      "name": "リンネ。",
+      "members": []
+    },
+    {
+      "name": "DOPA!LOVE",
+      "members": [
+        {
+          "name": "えつや",
+          "color": ""
+        },
+        {
+          "name": "さつき",
+          "color": ""
+        },
+        {
+          "name": "しづき",
+          "color": ""
+        },
+        {
+          "name": "ゆか",
+          "color": ""
+        },
+        {
+          "name": "れお",
+          "color": ""
+        },
+        {
+          "name": "のあ",
+          "color": ""
+        },
+        {
+          "name": "なぎ",
+          "color": ""
+        }
+      ]
+    },
+    {
+      "name": "RAVEN",
       "members": [
         {
           "name": "せな",
@@ -188,31 +163,35 @@
       ]
     },
     {
-      "name": "夜咲蘭",
+      "name": "Love Syndrome",
       "members": [
         {
-          "name": "そう",
-          "color": "黒"
+          "name": "たか",
+          "color": ""
         },
         {
-          "name": "りん",
-          "color": "赤"
+          "name": "はるか",
+          "color": ""
         },
         {
-          "name": "れむ",
-          "color": "紫"
+          "name": "かえで",
+          "color": ""
         },
         {
-          "name": "せり",
-          "color": "青"
+          "name": "かいと",
+          "color": ""
         },
         {
-          "name": "らい",
-          "color": "オレンジ"
+          "name": "あつき",
+          "color": ""
         },
         {
-          "name": "はるま",
-          "color": "緑"
+          "name": "える",
+          "color": ""
+        },
+        {
+          "name": "まひと",
+          "color": ""
         }
       ]
     }
