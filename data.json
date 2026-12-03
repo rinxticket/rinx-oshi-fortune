@@ -179,28 +179,24 @@
       "name": "RAVEN",
       "members": [
         {
-          "name": "せな",
-          "color": ""
+          "name": "しゅうと",
+          "color": "緑"
         },
         {
-          "name": "あさひ",
-          "color": ""
+          "name": "ひなた",
+          "color": "オレンジ"
         },
         {
-          "name": "みお",
-          "color": ""
+          "name": "みこと",
+          "color": "紫"
         },
         {
-          "name": "りる",
-          "color": ""
+          "name": "あおら",
+          "color": "ピンク"
         },
         {
-          "name": "うだ",
-          "color": ""
-        },
-        {
-          "name": "はる",
-          "color": ""
+          "name": "ゆき",
+          "color": "青"
         }
       ]
     },
