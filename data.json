@@ -30,11 +30,19 @@
       "members": [
         {
           "name": "ると",
-          "color": ""
+          "color": "オレンジ"
         },
         {
           "name": "あおい",
-          "color": ""
+          "color": "青"
+        },
+        {
+          "name": "らな",
+          "color": "ピンク"
+        },
+        {
+          "name": "そう",
+          "color": "赤"
         }
       ]
     },
