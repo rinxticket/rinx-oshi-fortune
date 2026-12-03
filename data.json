@@ -119,7 +119,28 @@
     },
     {
       "name": "リンネ。",
-      "members": []
+      "members": [
+        {
+          "name": "ほむら",
+          "color": "青"
+        },
+        {
+          "name": "あらた",
+          "color": "赤"
+        },
+        {
+          "name": "てんか",
+          "color": "紫"
+        },
+        {
+          "name": "れい",
+          "color": "白"
+        },
+        {
+          "name": "ゼラ",
+          "color": "ピンク"
+        }
+      ]
     },
     {
       "name": "DOPA!LOVE",
