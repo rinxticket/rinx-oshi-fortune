@@ -73,7 +73,36 @@
     },
     {
       "name": "天狼-Serenade-",
-      "members": []
+      "members": [
+        {
+          "name": "あると",
+          "color": "赤"
+        },
+        {
+          "name": "あいと",
+          "color": "紫"
+        },
+        {
+          "name": "れん",
+          "color": "青"
+        },
+        {
+          "name": "ゆうひ",
+          "color": "水色"
+        },
+        {
+          "name": "みつき",
+          "color": "白"
+        },
+        {
+          "name": "はると",
+          "color": "黄色"
+        },
+        {
+          "name": "ひろ",
+          "color": "オレンジ"
+        }
+      ]
     },
     {
       "name": "きゅんぱれっと",
